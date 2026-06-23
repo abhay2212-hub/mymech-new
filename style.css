@@ -1,0 +1,485 @@
+/* Custom Premium Styles - My Mechanic Premium Car Service — BRIGHT THEME */
+
+/* Typography & Root Variables */
+:root {
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Bright Theme Variables */
+    --surface-glass: rgba(255, 255, 255, 0.85);
+    --border-glass: rgba(185, 0, 39, 0.12);
+    --glow-color: rgba(185, 0, 39, 0.18);
+
+    /* Vibrant gradient palette */
+    --gradient-hero: linear-gradient(135deg, #b90027 0%, #e31837 40%, #ff6b35 100%);
+    --gradient-accent: linear-gradient(135deg, #fff0f2 0%, #fff7f0 100%);
+    --gradient-card: linear-gradient(145deg, #ffffff 0%, #fef5f6 100%);
+    --gradient-footer: linear-gradient(135deg, #1a0008 0%, #2d0010 50%, #1a0008 100%);
+    --section-alt-bg: #fff5f5;
+    --section-white: #ffffff;
+    --border-soft: rgba(185, 0, 39, 0.1);
+}
+
+/* Force light mode always */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Remove any dark class effects — always bright */
+html.dark,
+.dark body,
+.dark {
+    background-color: unset !important;
+    color: unset !important;
+}
+
+body {
+    background-color: #f8f5f5 !important;
+    color: #191c1d !important;
+    transition: none;
+}
+
+/* ── BRIGHT SECTION BACKGROUNDS ─────────────────────── */
+section, header, nav, footer {
+    transition: none !important;
+}
+
+/* Scrollbar — bright red accent */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #fff0f2; }
+::-webkit-scrollbar-thumb { background: #e31837; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #b90027; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── ELEVATED CARDS ─────────────────────────────────── */
+.precision-shadow {
+    box-shadow: 0 4px 24px -4px rgba(185, 0, 39, 0.08), 0 1px 4px rgba(0,0,0,0.04);
+    transition: box-shadow var(--transition-normal), transform var(--transition-normal);
+    background: var(--gradient-card);
+}
+
+.precision-shadow:hover {
+    box-shadow: 0 16px 40px -8px rgba(185, 0, 39, 0.18), 0 4px 12px rgba(0,0,0,0.06);
+    transform: translateY(-5px);
+}
+
+/* ── GLASSMORPHISM (bright variant) ─────────────────── */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(185, 0, 39, 0.1);
+    box-shadow: 0 8px 32px rgba(185, 0, 39, 0.06);
+}
+
+/* ── NAV TABS ────────────────────────────────────────── */
+.active-tab {
+    color: #b90027;
+    position: relative;
+    transition: color var(--transition-fast);
+}
+
+.active-tab::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #b90027, #e31837);
+    border-radius: 9999px;
+    animation: tabSlide var(--transition-fast);
+}
+
+@keyframes tabSlide {
+    from { width: 0; left: 50%; }
+    to   { width: 100%; left: 0; }
+}
+
+/* ── STEPPER ─────────────────────────────────────────── */
+.step-dot::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid #b90027;
+    animation: pulseRing 1.8s infinite ease-in-out;
+    opacity: 0;
+}
+
+.step-active .step-dot::after { opacity: 1; }
+
+@keyframes pulseRing {
+    0%   { transform: scale(0.95); opacity: 0.8; }
+    100% { transform: scale(1.6);  opacity: 0; }
+}
+
+/* ── FORM INPUTS ─────────────────────────────────────── */
+input[type="text"], input[type="tel"], input[type="email"], select {
+    transition: all var(--transition-fast);
+    background: #fff !important;
+    color: #191c1d !important;
+    border-color: #f0c8cd !important;
+}
+
+input[type="text"]:focus, input[type="tel"]:focus, input[type="email"]:focus, select:focus {
+    border-color: #b90027 !important;
+    box-shadow: 0 0 0 3px rgba(185, 0, 39, 0.1) !important;
+}
+
+/* ── PAGE ANIMATIONS ─────────────────────────────────── */
+.fade-in-up {
+    animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── PRIMARY BUTTON GLOW ─────────────────────────────── */
+.btn-glow {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(185, 0, 39, 0.3);
+    transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-glow:hover {
+    box-shadow: 0 8px 28px rgba(185, 0, 39, 0.45);
+    transform: translateY(-1px);
+}
+
+.btn-glow::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform var(--transition-slow);
+}
+
+.btn-glow:hover::after { transform: translate(-50%, -50%) scale(1.2); }
+
+/* ── TOOLTIP ─────────────────────────────────────────── */
+.tooltip { position: relative; }
+
+.tooltip::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background: #191c1d;
+    color: #ffffff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-fast);
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.tooltip:hover::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ── STEPPER CONNECTOR ───────────────────────────────── */
+.stepper-line {
+    background: repeating-linear-gradient(
+        90deg,
+        #fcd8dd,
+        #fcd8dd 8px,
+        transparent 8px,
+        transparent 16px
+    );
+    height: 3px;
+    width: 100%;
+}
+
+.stepper-line-active {
+    background: linear-gradient(90deg, #b90027, #e31837) !important;
+}
+
+/* ── SERVICE BUBBLES ─────────────────────────────────── */
+.service-bubble {
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    background: linear-gradient(145deg, #fff0f2, #fff) !important;
+}
+
+.service-bubble:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 28px rgba(185, 0, 39, 0.15);
+}
+
+/* ── DETAILS ACCORDION ───────────────────────────────── */
+details { overflow: hidden; }
+
+/* ── HERO SECTION BRIGHT OVERLAY ─────────────────────── */
+.hero-bright-overlay {
+    background: linear-gradient(135deg, rgba(185,0,39,0.88) 0%, rgba(227,24,55,0.7) 50%, rgba(255,107,53,0.2) 100%);
+}
+
+/* ── SCROLL REVEAL ───────────────────────────────────── */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ── BRIGHT SECTION PATTERNS ─────────────────────────── */
+.section-warm {
+    background: linear-gradient(135deg, #fff5f5 0%, #fffaf5 100%);
+}
+
+.section-white {
+    background: #ffffff;
+}
+
+/* ── BRIGHT CARD BORDERS ─────────────────────────────── */
+.card-bright {
+    background: #ffffff;
+    border: 1px solid rgba(185, 0, 39, 0.08);
+    border-radius: 16px;
+}
+
+/* ── BRIGHT BADGES ───────────────────────────────────── */
+.badge-primary {
+    background: linear-gradient(135deg, #b90027, #e31837);
+    color: white;
+    border-radius: 9999px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* ── WHATSAPP FLOAT PULSE ────────────────────────────── */
+@keyframes wa-pulse {
+    0%, 100% { box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4); }
+    50%       { box-shadow: 0 8px 28px rgba(37, 211, 102, 0.65); }
+}
+
+a[href*="wa.me"] {
+    animation: wa-pulse 2s ease-in-out infinite;
+}
+
+
+/* ── FAQ ACCORDION BRIGHT ────────────────────────────── */
+details summary {
+    background: linear-gradient(90deg, #fff5f5, #fff) !important;
+}
+
+details[open] summary {
+    background: linear-gradient(90deg, #fff0f2, #fff5f5) !important;
+    color: #b90027;
+}
+
+/* ── BRIGHT FOOTER OVERRIDE ──────────────────────────── */
+footer {
+    background: linear-gradient(135deg, #1a0008 0%, #2e0012 50%, #1a0008 100%) !important;
+    border-top: 3px solid #e31837 !important;
+}
+
+/* ── TRUST BADGE BAR ─────────────────────────────────── */
+.trust-bar {
+    background: linear-gradient(90deg, #fff5f5 0%, #fff 50%, #fff5f5 100%);
+    border-bottom: 1px solid rgba(185, 0, 39, 0.08);
+}
+
+/* ── MOBILE NAV BRIGHT ───────────────────────────────── */
+nav.fixed.bottom-0 {
+    background: rgba(255, 255, 255, 0.98) !important;
+    border-top: 1px solid rgba(185, 0, 39, 0.1) !important;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+}
+
+/* ── HEADING GRADIENT TEXT ───────────────────────────── */
+.gradient-text {
+    background: linear-gradient(135deg, #b90027, #e31837);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ── STATS COUNTER SECTION ───────────────────────────── */
+#reviews > div > div:first-child {
+    background: linear-gradient(135deg, #fff5f5 0%, #fff 100%);
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid rgba(185, 0, 39, 0.08);
+    box-shadow: 0 8px 40px rgba(185, 0, 39, 0.06);
+}
+
+/* ── PACKAGE CARDS BRIGHT ────────────────────────────── */
+#packages .precision-shadow {
+    background: linear-gradient(160deg, #fff 0%, #fff5f5 100%) !important;
+}
+
+/* ── VIDEO SECTION BRIGHT ────────────────────────────── */
+.aspect-video {
+    box-shadow: 0 20px 60px rgba(185, 0, 39, 0.15);
+    border: 2px solid rgba(185, 0, 39, 0.08);
+    border-radius: 24px !important;
+    overflow: hidden;
+}
+
+/* ── HEADER BRIGHT ───────────────────────────────────── */
+header {
+    background: rgba(255,255,255,0.96) !important;
+    border-bottom: 1px solid rgba(185, 0, 39, 0.1) !important;
+    box-shadow: 0 2px 20px rgba(185, 0, 39, 0.06) !important;
+}
+
+/* ── STICKY NAV BAR BRIGHT ───────────────────────────── */
+section.sticky {
+    background: rgba(255, 250, 250, 0.95) !important;
+    border-bottom: 1px solid rgba(185, 0, 39, 0.08) !important;
+}
+
+/* ── BOOKING SECTION VIVID ───────────────────────────── */
+#booking-section {
+    background: linear-gradient(135deg, #b90027 0%, #d4002e 40%, #e31837 70%, #c8001f 100%) !important;
+    position: relative;
+}
+
+#booking-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+}
+
+/* ── PROMO BANNER VIVID ──────────────────────────────── */
+.bg-gradient-to-r.from-primary {
+    box-shadow: 0 12px 40px rgba(185, 0, 39, 0.25) !important;
+}
+
+/* ── REVIEW CARDS BRIGHT ─────────────────────────────── */
+#reviews .bg-white {
+    background: linear-gradient(160deg, #ffffff 0%, #fff5f5 100%) !important;
+    border: 1px solid rgba(185, 0, 39, 0.08) !important;
+}
+
+/* ── ALL DARK: OVERRIDES (ensure nothing is dark) ─────── */
+.dark\:bg-zinc-950, .dark\:bg-zinc-900, .dark\:bg-zinc-800,
+.dark\:text-white, .dark\:text-zinc-200, .dark\:text-zinc-300, .dark\:text-zinc-400 {
+    /* These dark: classes only activate when html has .dark class */
+    /* Since we never add .dark, these are irrelevant */
+}
+
+/* Force bright backgrounds on key containers */
+.bg-surface, [class*="dark:bg-zinc-950"], [class*="dark:bg-zinc-900"] {
+    background-color: #f8f5f5;
+}
+
+/* ── GALLERY SECTION STYLES ─────────────────────────── */
+.gallery-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid rgba(185, 0, 39, 0.08);
+    box-shadow: 0 4px 20px -2px rgba(185, 0, 39, 0.04);
+    transition: all var(--transition-normal);
+}
+
+.gallery-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px -4px rgba(185, 0, 39, 0.16);
+    border-color: rgba(185, 0, 39, 0.2);
+}
+
+.gallery-img-container {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+}
+
+.gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.gallery-card:hover .gallery-img {
+    transform: scale(1.08);
+}
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26, 0, 8, 0.85) 0%, rgba(185, 0, 39, 0.4) 50%, rgba(185, 0, 39, 0.1) 100%);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.25rem;
+    color: #ffffff;
+    pointer-events: none;
+}
+
+.gallery-card:hover .gallery-overlay {
+    opacity: 1;
+}
+
+.gallery-filter-btn {
+    transition: all var(--transition-fast);
+}
+
+.gallery-filter-btn.active {
+    background-color: #b90027 !important;
+    color: #ffffff !important;
+    border-color: #b90027 !important;
+    box-shadow: 0 4px 12px rgba(185, 0, 39, 0.25) !important;
+    transform: scale(1.05);
+}
+
+#gallery-lightbox img.active {
+    transform: scale(1) !important;
+    opacity: 1 !important;
+}
+
+/* ── NAVBAR LOGO ─────────────────────────────────────── */
+header a img {
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.08));
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+header a:hover img {
+    opacity: 0.88;
+    transform: scale(1.03);
+}
+
+/* Footer logo — lighten on dark bg */
+footer a img {
+    filter: brightness(1) drop-shadow(0 1px 4px rgba(255,255,255,0.08));
+    transition: opacity var(--transition-fast);
+}
+
+footer a:hover img {
+    opacity: 0.85;
+}
